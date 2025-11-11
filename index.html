@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医体质测评系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 欢迎界面 -->
+    <div id="welcome-screen" class="screen active">
+        <div class="container">
+            <div class="welcome-content">
+                <h1 class="title">中医体质测评</h1>
+                <p class="subtitle">探索你的体质类型，了解身体密码</p>
+                <div class="icon-wrapper">
+                    <div class="icon">🌿</div>
+                </div>
+                <button class="btn-primary" onclick="showRules()">开始测评</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 规则介绍界面 -->
+    <div id="rules-screen" class="screen">
+        <div class="container">
+            <div class="rules-content">
+                <h2 class="section-title">测评规则</h2>
+                <div class="rules-list">
+                    <div class="rule-item">
+                        <span class="rule-icon">📋</span>
+                        <div class="rule-text">
+                            <h3>题目说明</h3>
+                            <p>本次测评共包含30道题目，每道题目都有多个选项供您选择</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">⏱️</span>
+                        <div class="rule-text">
+                            <h3>时间要求</h3>
+                            <p>请根据您的实际情况如实作答，无需考虑时间限制</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">💡</span>
+                        <div class="rule-text">
+                            <h3>作答建议</h3>
+                            <p>请选择最符合您平时身体状况的选项，不要过度思考</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">📊</span>
+                        <div class="rule-text">
+                            <h3>结果说明</h3>
+                            <p>完成测评后，系统将为您生成个性化的中医体质分析报告</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="showWelcome()">返回</button>
+                    <button class="btn-primary" onclick="startTest()">开始答题</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 测评界面 -->
+    <div id="test-screen" class="screen">
+        <div class="container">
+            <div class="test-content">
+                <!-- 进度条 -->
+                <div class="progress-section">
+                    <div class="progress-info">
+                        <span class="progress-text">进度</span>
+                        <span class="progress-number" id="progress-number">1/30</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- 题目区域 -->
+                <div class="question-section">
+                    <div class="question-number">第 <span id="question-num">1</span> 题</div>
+                    <h2 class="question-text" id="question-text">题目加载中...</h2>
+                </div>
+
+                <!-- 选项区域 -->
+                <div class="options-section" id="options-section">
+                    <!-- 选项将通过JavaScript动态生成 -->
+                </div>
+
+                <!-- 导航按钮 -->
+                <div class="navigation-section">
+                    <button class="btn-secondary" id="prev-btn" onclick="previousQuestion()" style="display: none;">上一题</button>
+                    <button class="btn-primary" id="next-btn" onclick="nextQuestion()" style="display: none;">下一题</button>
+                    <button class="btn-primary" id="submit-btn" onclick="submitTest()" style="display: none;">提交测评</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果报告界面 -->
+    <div id="result-screen" class="screen">
+        <div class="container">
+            <div class="result-content">
+                <div class="result-header">
+                    <h2 class="result-title">您的体质测评报告</h2>
+                    <div class="result-icon" id="result-icon">🌿</div>
+                </div>
+                
+                <div class="result-body">
+                    <div class="constitution-type">
+                        <h3 class="type-title" id="constitution-type-name">体质类型</h3>
+                        <p class="type-description" id="constitution-type-desc">体质描述</p>
+                    </div>
+
+                    <div class="personality-section">
+                        <h3 class="section-title">人格化特征</h3>
+                        <div class="personality-content" id="personality-content">
+                            <!-- 人格化内容将通过JavaScript生成 -->
+                        </div>
+                    </div>
+
+                    <div class="characteristics-section">
+                        <h3 class="section-title">体质特征</h3>
+                        <div class="characteristics-list" id="characteristics-list">
+                            <!-- 特征列表将通过JavaScript生成 -->
+                        </div>
+                    </div>
+
+                    <div class="suggestions-section">
+                        <h3 class="section-title">调养建议</h3>
+                        <div class="suggestions-list" id="suggestions-list">
+                            <!-- 建议列表将通过JavaScript生成 -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-footer">
+                    <button class="btn-primary" onclick="restartTest()">重新测评</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

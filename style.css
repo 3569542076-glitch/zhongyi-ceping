@@ -1,0 +1,400 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #DDFF86 0%, #ffffff 100%);
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 20px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 欢迎界面样式 */
+.welcome-content {
+    text-align: center;
+    background: white;
+    border-radius: 20px;
+    padding: 60px 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.title {
+    font-size: 3em;
+    color: #6B9F3A;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.3em;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.icon-wrapper {
+    margin: 40px 0;
+}
+
+.icon {
+    font-size: 5em;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* 规则界面样式 */
+.rules-content {
+    background: white;
+    border-radius: 20px;
+    padding: 50px 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.section-title {
+    font-size: 2em;
+    color: #6B9F3A;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.rules-list {
+    margin-bottom: 40px;
+}
+
+.rule-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f5ffdd;
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+}
+
+.rule-item:hover {
+    transform: translateX(10px);
+}
+
+.rule-icon {
+    font-size: 2.5em;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+.rule-text h3 {
+    color: #6B9F3A;
+    margin-bottom: 8px;
+    font-size: 1.2em;
+}
+
+.rule-text p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.button-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* 按钮样式 */
+.btn-primary, .btn-secondary {
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #DDFF86 0%, #ffffff 100%);
+    color: #333;
+    box-shadow: 0 4px 15px rgba(221, 255, 134, 0.4);
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(221, 255, 134, 0.6);
+}
+
+.btn-secondary {
+    background: white;
+    color: #6B9F3A;
+    border: 2px solid #DDFF86;
+}
+
+.btn-secondary:hover {
+    background: #f5ffdd;
+    transform: translateY(-2px);
+}
+
+/* 测评界面样式 */
+.test-content {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.progress-section {
+    margin-bottom: 40px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    color: #666;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #DDFF86 0%, #ffffff 100%);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.question-section {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.question-number {
+    font-size: 1.1em;
+    color: #6B9F3A;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.question-text {
+    font-size: 1.5em;
+    color: #333;
+    line-height: 1.6;
+    min-height: 80px;
+}
+
+.options-section {
+    margin-bottom: 40px;
+}
+
+.option-item {
+    background: #f5ffdd;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.option-item:hover {
+    border-color: #DDFF86;
+    transform: translateX(5px);
+    background: #f0ffcc;
+}
+
+.option-item.selected {
+    background: linear-gradient(135deg, #DDFF86 0%, #ffffff 100%);
+    border-color: #DDFF86;
+    color: #333;
+    font-weight: 600;
+}
+
+.option-label {
+    font-size: 1.2em;
+    margin-right: 15px;
+    font-weight: 600;
+    min-width: 30px;
+}
+
+.option-text {
+    font-size: 1.1em;
+    flex: 1;
+}
+
+.navigation-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* 结果界面样式 */
+.result-content {
+    background: white;
+    border-radius: 20px;
+    padding: 50px 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.result-title {
+    font-size: 2.5em;
+    color: #6B9F3A;
+    margin-bottom: 20px;
+}
+
+.result-icon {
+    font-size: 4em;
+    animation: float 3s ease-in-out infinite;
+}
+
+.result-body {
+    margin-bottom: 40px;
+}
+
+.constitution-type {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #DDFF86 0%, #ffffff 100%);
+    border-radius: 15px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.type-title {
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+.type-description {
+    font-size: 1.2em;
+    line-height: 1.8;
+    color: #555;
+    font-weight: 500;
+}
+
+.personality-section,
+.characteristics-section,
+.suggestions-section {
+    margin-bottom: 30px;
+}
+
+.personality-content {
+    background: #f5ffdd;
+    padding: 25px;
+    border-radius: 15px;
+    line-height: 1.8;
+    font-size: 1.1em;
+    color: #555;
+}
+
+.characteristics-list,
+.suggestions-list {
+    list-style: none;
+}
+
+.characteristics-list li,
+.suggestions-list li {
+    background: #f5ffdd;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    border-left: 4px solid #DDFF86;
+    line-height: 1.6;
+    font-size: 1.05em;
+}
+
+.characteristics-list li::before,
+.suggestions-list li::before {
+    content: "✓ ";
+    color: #6B9F3A;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.result-footer {
+    text-align: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2em;
+    }
+    
+    .subtitle {
+        font-size: 1.1em;
+    }
+    
+    .question-text {
+        font-size: 1.2em;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+    
+    .welcome-content,
+    .rules-content,
+    .test-content,
+    .result-content {
+        padding: 30px 20px;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .navigation-section {
+        flex-direction: column;
+    }
+}
+
